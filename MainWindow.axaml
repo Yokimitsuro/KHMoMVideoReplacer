@@ -1,0 +1,189 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="KHMoMVideoReplacer.MainWindow"
+        Title="Kingdom Hearts MoM - Video Replacer"
+        Width="700" Height="550"
+        MinWidth="700" MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Assets/icon.ico">
+    
+    <Window.Styles>
+        <Style Selector="TextBlock.title">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style Selector="TextBlock.subtitle">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#AAA"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+        <Style Selector="Border.section">
+            <Setter Property="BorderBrush" Value="#444"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+            <Setter Property="Background" Value="#2A2A2A"/>
+        </Style>
+        <Style Selector="Button">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Padding" Value="20,0"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Background" Value="#0078D4"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover">
+            <Setter Property="Background" Value="#1084E0"/>
+        </Style>
+        <Style Selector="Button.primary:pressed">
+            <Setter Property="Background" Value="#006CC1"/>
+        </Style>
+        <Style Selector="ScrollBar">
+            <Setter Property="AllowAutoHide" Value="False"/>
+        </Style>
+        <Style Selector="ScrollBar:vertical">
+            <Setter Property="Width" Value="12"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb">
+            <Setter Property="Background" Value="#555"/>
+            <Setter Property="CornerRadius" Value="6"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb:pointerover">
+            <Setter Property="Background" Value="#777"/>
+        </Style>
+        <Style Selector="ScrollBar /template/ Thumb:pressed">
+            <Setter Property="Background" Value="#999"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Classes="title" Text="Kingdom Hearts: Melody of Memory"/>
+            <TextBlock Classes="subtitle" Text="Video Replacer Tool - Developed by Yokimitsuro"/>
+        </StackPanel>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <!-- Bundle File Section -->
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Text="1. Select Bundle File" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Text="Choose the game bundle file (e.g., memorialstory0000000)" 
+                                   Foreground="#AAA" Margin="0,0,0,10"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" 
+                                     Name="BundlePathTextBox" 
+                                     Watermark="No bundle selected..."
+                                     IsReadOnly="True"
+                                     Height="40"
+                                     VerticalContentAlignment="Center"/>
+                            <Button Grid.Column="1" 
+                                    Content="Browse..." 
+                                    Margin="10,0,0,0"
+                                    Click="BrowseBundleClick"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Video File Section -->
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Text="2. Select Video File" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Foreground="#AAA" Margin="0,0,0,5">
+                            <Run Text="Choose your replacement video (.mp4)"/>
+                        </TextBlock>
+                        <TextBlock Foreground="#888" FontSize="12" Margin="0,0,0,10">
+                            <Run Text="Requirements: 1920x1080, 30fps, H.264 codec"/>
+                        </TextBlock>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" 
+                                     Name="VideoPathTextBox" 
+                                     Watermark="No video selected..."
+                                     IsReadOnly="True"
+                                     Height="40"
+                                     VerticalContentAlignment="Center"/>
+                            <Button Grid.Column="1" 
+                                    Content="Browse..." 
+                                    Margin="10,0,0,0"
+                                    Click="BrowseVideoClick"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Output Section -->
+                <Border Classes="section">
+                    <StackPanel>
+                        <TextBlock Text="3. Output Location" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Text="The modified bundle will be saved here" 
+                                   Foreground="#AAA" Margin="0,0,0,10"/>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBox Grid.Column="0" 
+                                     Name="OutputPathTextBox" 
+                                     Watermark="Same folder as bundle (with _modified suffix)"
+                                     IsReadOnly="True"
+                                     Height="40"
+                                     VerticalContentAlignment="Center"/>
+                            <Button Grid.Column="1" 
+                                    Content="Change..." 
+                                    Margin="10,0,0,0"
+                                    Click="BrowseOutputClick"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Progress Section -->
+                <Border Classes="section" Name="ProgressSection" IsVisible="False">
+                    <StackPanel>
+                        <TextBlock Name="ProgressText" Text="Processing..." FontSize="14" Margin="0,0,0,10"/>
+                        <ProgressBar Name="ProgressBar" Height="8" IsIndeterminate="True"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Status Section -->
+                <Border Classes="section" Name="StatusSection" IsVisible="False">
+                    <StackPanel>
+                        <TextBlock Name="StatusTitle" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock Name="StatusMessage" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Action Button -->
+        <Button Grid.Row="2" 
+                Name="ReplaceButton"
+                Classes="primary"
+                HorizontalAlignment="Stretch"
+                Margin="0,20,0,0"
+                Click="ReplaceVideoClick"
+                IsEnabled="False">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Text="▶" FontSize="20" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Replace Video" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="3" 
+                   Text="⚠ Tip: Always backup your original files before replacing them!"
+                   FontSize="12"
+                   Foreground="#888"
+                   HorizontalAlignment="Center"
+                   Margin="0,15,0,0"/>
+    </Grid>
+</Window>
