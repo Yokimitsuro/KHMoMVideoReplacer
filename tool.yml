@@ -1,0 +1,5 @@
+title: KH MoM Video Replacer
+description: Changes the videos of Melody of Memory. The files of the game must be decrypted first.
+windows:
+  download: KHMoMVideoReplacer*.zip
+  open: KHMoMVideoReplacer.exe
